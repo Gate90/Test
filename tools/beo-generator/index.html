@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BEO Generator, Banquet Event Order Free | AloChef</title>
+<meta name="description" content="Free BEO generator. Build a printable banquet event order with timeline, menu quantities, service style, staffing, rentals, allergies, billing and signatures.">
+<link rel="canonical" href="https://alochef.ai/tools/beo-generator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="BEO Generator, Banquet Event Order Free | AloChef"><meta property="og:description" content="Free BEO generator. Build a printable banquet event order with timeline, menu quantities, service style, staffing, rentals, allergies, billing and signatures.">
+<meta property="og:url" content="https://alochef.ai/tools/beo-generator"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://alochef.ai/tools/beo-generator#app", "name": "Banquet event order (BEO) generator", "url": "https://alochef.ai/tools/beo-generator", "description": "Free BEO generator. Build a printable banquet event order with timeline, menu quantities, service style, staffing, rentals, allergies, billing and signatures.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AloChef", "url": "https://alochef.ai/"}}, {"@type": "FAQPage", "@id": "https://alochef.ai/tools/beo-generator#faq", "mainEntity": [{"@type": "Question", "name": "What does BEO stand for?", "acceptedAnswer": {"@type": "Answer", "text": "Banquet event order. It's the working document for a catered event that the client and the restaurant both sign."}}, {"@type": "Question", "name": "What's the difference between a quote and a BEO?", "acceptedAnswer": {"@type": "Answer", "text": "A quote sells the event and shows prices. A BEO runs the event: times, quantities, staff, equipment and allergies."}}, {"@type": "Question", "name": "When should the BEO be signed?", "acceptedAnswer": {"@type": "Answer", "text": "Once the menu and guest count are final, usually a week before the event. Update and re sign it if the count changes."}}, {"@type": "Question", "name": "Does this save my BEO?", "acceptedAnswer": {"@type": "Answer", "text": "No. Everything stays in your browser. Print it or copy it before you close the page."}}, {"@type": "Question", "name": "Can I use this for a drop off order?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose drop off as the service style and leave staffing to the driver."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alochef.ai/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://alochef.ai/tools"}, {"@type": "ListItem", "position": 3, "name": "Banquet event order (BEO) generator", "item": "https://alochef.ai/tools/beo-generator"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><article class="page wide tool-page">
+ <p class="crumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/tools">Free tools</a><span aria-hidden="true"> / </span><span>Banquet event order (BEO) generator</span></p>
+ <p class="eyebrow">Free tool · Catering</p>
+ <h1>Banquet event order (BEO) generator</h1>
+ <div class="answer"><p class="t-k">The short answer</p><p>A banquet event order (BEO) is the one page plan the kitchen, the floor and the client all sign: event details, timeline, menu with quantities, service style, staffing, rentals, allergy notes and billing. Fill in the fields below and print a clean BEO with signature lines, or copy it as text.</p></div>
+ <section class="t-tool" aria-label="Banquet event order (BEO) generator"><div class="t-panel"><h2 class="t-h">Event details</h2><form class="t-form" data-tool="beo" novalidate><div class="t-fields "><div class="t-field"><label for="bBiz">Your business</label><div class="t-in"><input id="bBiz" type="text" value="Corner Table Catering" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bEvent">Event</label><div class="t-in"><input id="bEvent" type="text" value="Rivera Corp. holiday lunch" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bClient">Client contact</label><div class="t-in"><input id="bClient" type="text" value="Sam Rivera" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bPhone">Client phone or email</label><div class="t-in"><input id="bPhone" type="text" value="(555) 010-0142" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bDate">Event date</label><div class="t-in"><input id="bDate" type="date" value="" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bGuests">Guaranteed guests</label><div class="t-in"><input id="bGuests" type="number" inputmode="decimal" step="1" min="0" value="120"></div></div><div class="t-field"><label for="bStart">Start time</label><div class="t-in"><input id="bStart" type="text" value="11:30 a.m." placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="bEnd">End time</label><div class="t-in"><input id="bEnd" type="text" value="2:00 p.m." placeholder="" autocomplete="off"></div></div><div class="t-field full"><label for="bVenue">Location</label><div class="t-in"><input id="bVenue" type="text" value="Rivera Corp. office, 4th floor, 120 Main St." placeholder="" autocomplete="off"></div></div><div class="t-field full"><label for="bStyle">Service style</label><div class="t-in"><select id="bStyle"><option value="Buffet" selected>Buffet</option><option value="Plated">Plated</option><option value="Family style">Family style</option><option value="Stations">Stations</option><option value="Drop off">Drop off</option></select></div></div><div class="t-field full"><label for="bTimeline">Timeline, one per line as time | what happens</label><textarea class="t-area" id="bTimeline" rows="5">9:30 a.m. | Kitchen loads van
+10:30 a.m. | Arrive and set up buffet
+11:30 a.m. | Buffet opens
+1:00 p.m. | Dessert out
+2:00 p.m. | Break down and load out</textarea></div><div class="t-field full"><label for="bMenu">Menu, one per line as item | quantity</label><textarea class="t-area" id="bMenu" rows="6">Chicken tinga | 23 lb, 4 half trays
+Grilled vegetable enchiladas | 3 half trays
+Cilantro rice | 38 lb, 5 half trays
+Black beans | 30 lb, 5 half trays
+Chips and salsa | 120 portions
+Churros | 130 pieces</textarea></div><div class="t-field full"><label for="bStaff">Staffing, one per line</label><textarea class="t-area" id="bStaff" rows="3">1 lead, 9:30 a.m. to 2:30 p.m.
+2 servers, 10:30 a.m. to 2:30 p.m.</textarea></div><div class="t-field full"><label for="bRentals">Rentals and equipment, one per line</label><textarea class="t-area" id="bRentals" rows="3">12 chafing dishes with fuel
+2 six foot tables with linens
+Plates, napkins and utensils for 130</textarea></div><div class="t-field full"><label for="bAllergy">Allergy and dietary notes</label><textarea class="t-area" id="bAllergy" rows="2">4 vegetarian, 1 gluten free (label the enchiladas), 1 tree nut allergy: no nuts in any dish.</textarea></div><div class="t-field"><label for="bPP">Price per guest</label><div class="t-in"><span class="t-pre" aria-hidden="true">$</span><input id="bPP" type="number" inputmode="decimal" step="0.25" min="0" value="28"></div></div><div class="t-field"><label for="bDeposit">Deposit received</label><div class="t-in"><span class="t-pre" aria-hidden="true">$</span><input id="bDeposit" type="number" inputmode="decimal" step="1" min="0" value="1000"></div></div><div class="t-field full"><label for="bDue">Balance due</label><div class="t-in"><input id="bDue" type="text" value="on the event date" placeholder="" autocomplete="off"></div></div><div class="t-field full"><label for="bNotes">Notes</label><textarea class="t-area" id="bNotes" rows="2">Client provides drinks. Freight elevator access, check in at the loading dock.</textarea></div></div></form></div><div class="t-panel t-out-panel"><h2 class="t-h">Your BEO</h2><div class="t-actions"><button class="btn btn-lime btn-sm" id="bPrint" type="button">Print BEO</button><button class="btn btn-outline btn-sm" type="button" data-copy-target="bText">Copy as text</button><span id="bText" hidden></span></div><div class="doc-wrap t-add" id="bDoc"></div></div></section>
+ <section class="prose t-explain"><h2>How the math works</h2><div class="t-box">Billing total = guaranteed guests × price per guest
+Balance due = billing total − deposit received
+BEO number = event date + guest count, so it&#x27;s easy to find later</div><h3>Worked example</h3><p>120 guaranteed guests at $28 is <strong>$3,360</strong>. With a $1,000 deposit already received, the BEO shows a balance of <strong>$2,360</strong> due on the event date, above two signature lines for the client and the catering manager.</p><h2>What a good BEO prevents</h2><p>Most event problems are handoff problems: the kitchen prepped for 100 when the client confirmed 120, nobody told the line about the nut allergy, the van left without fuel for the chafers. A BEO puts the guaranteed count, the allergy notes and the timeline on one sheet that both sides sign. Print two copies, one for the kitchen and one for the event lead.</p><h2>Fill in the numbers first</h2><p>Get quantities from the <a href="/tools/catering-quantity-calculator">catering quantity calculator</a>, the price from the <a href="/tools/catering-pricing-calculator">catering pricing calculator</a>, and send the client a <a href="/tools/catering-quote-generator">quote</a> before the BEO. Catering requests that come in by phone during the rush are easy to lose; <a href="/#pricing">see how AloChef answers them</a>.</p></section>
+ <nav class="more" aria-label="More free tools"><h2>More free tools</h2><ul><li><a href="/tools/catering-quote-generator"><span class="more-n">Catering</span><span>Catering quote generator</span></a></li><li><a href="/tools/catering-quantity-calculator"><span class="more-n">Catering</span><span>Catering quantity calculator</span></a></li><li><a href="/tools/catering-pricing-calculator"><span class="more-n">Catering</span><span>Catering pricing calculator</span></a></li><li><a href="/tools/phone-greeting-generator"><span class="more-n">Phone and AI</span><span>Restaurant phone greeting generator</span></a></li><li><a href="/tools"><span class="more-n">All</span><span>See all 21 free restaurant tools</span></a></li></ul></nav>
+ <section class="faq" aria-labelledby="faqH"><h2 id="faqH">Questions owners ask</h2><h3>What does BEO stand for?</h3><p>Banquet event order. It's the working document for a catered event that the client and the restaurant both sign.</p><h3>What&#x27;s the difference between a quote and a BEO?</h3><p>A quote sells the event and shows prices. A BEO runs the event: times, quantities, staff, equipment and allergies.</p><h3>When should the BEO be signed?</h3><p>Once the menu and guest count are final, usually a week before the event. Update and re sign it if the count changes.</p><h3>Does this save my BEO?</h3><p>No. Everything stays in your browser. Print it or copy it before you close the page.</p><h3>Can I use this for a drop off order?</h3><p>Yes. Choose drop off as the service style and leave staffing to the driver.</p></section>
+ 
+ <aside class="page-cta"><p class="eyebrow">Ready when you are</p><h2>Let AloChef handle the <em>calls</em>.</h2><p>Answers the phone, handles common questions, and relays the order to your team by text and email today. The first 30 days are free.</p><div class="cta-row"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a><a class="btn btn-outline" href="/#pricing">See pricing</a></div></aside>
+</article></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+</body>
+</html>

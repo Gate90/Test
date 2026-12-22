@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Founder Story | AloChef</title>
+<meta name="description" content="Jay Trabelsi spent over a decade in restaurants, from dishwasher to general manager, then built AloChef after watching phones ring out during the rush.">
+<link rel="canonical" href="https://alochef.ai/founder-story">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="Founder Story | AloChef"><meta property="og:description" content="Jay Trabelsi spent over a decade in restaurants, from dishwasher to general manager, then built AloChef after watching phones ring out during the rush.">
+<meta property="og:url" content="https://alochef.ai/founder-story"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "AboutPage", "name": "Founder Story", "url": "https://alochef.ai/founder-story"}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><article class="page wide founder"><p class="eyebrow">Founder story</p><h1>I spent ten years watching the phone <em>ring out</em>.</h1>
+<div class="founder-grid"><figure><img src="https://framerusercontent.com/images/WbfbOL1dUDzVw0NVyq3YydwHBgs.webp?width=720&amp;height=1280" alt="Jay Trabelsi, founder of AloChef" width="720" height="1280" fetchpriority="high"><figcaption>Jay Trabelsi, founder of AloChef. Los Angeles.</figcaption></figure>
+<div class="prose"><p>My name is Jay Trabelsi. I have worked in restaurants for over a decade, and I have done every job in the building. Dishwasher. Line cook. Server. Shift lead. Today I am the general manager of a busy pizza restaurant in Los Angeles.</p><p>Here is what ten years in dining rooms teaches you. The food is only half the business. The other half is the phone.</p><p>On a Friday night, when the kitchen is slammed and the line is out the door, the phone rings and rings and nobody can pick it up. Not because anyone is lazy. Because every pair of hands is already making somebody’s dinner.</p><p>And every one of those rings is a person. A family deciding where to order from. A regular booking their usual table. A catering order worth hundreds. When we do not answer, they do not leave a message. They call the place down the street.</p><p>I know, because I stood there and watched it happen, shift after shift, year after year. The restaurants losing those calls were not bad restaurants. Most of them were great ones, punished for being busy.</p><p>So I built the thing I always wished we had. AloChef answers the phone, handles the common questions, and captures orders and reservation requests for the team, in English and Spanish. Orders are relayed by text and email today, and POS routes are being connected. The kitchen keeps cooking. Nobody has to choose between the guest in front of them and the guest on the phone.</p><p>That is the whole idea. Great restaurants should win because their food is great. Not lose because their phone rang at the wrong moment.</p><p class="sig">Jay Trabelsi<span>Founder, AloChef</span></p></div></div><aside class="page-cta"><p class="eyebrow">Ready when you are</p><h2>Let AloChef handle the <em>calls</em>.</h2><p>Answers the phone, handles common questions, and relays the order to your team by text and email today. The first 30 days are free.</p><div class="cta-row"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a><a class="btn btn-outline" href="/#pricing">See pricing</a></div></aside></article></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+</body>
+</html>

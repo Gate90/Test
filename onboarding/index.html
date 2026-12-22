@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get set up | AloChef</title>
+<meta name="description" content="Set up AloChef for your restaurant. Pick Marco or Sofia, share your menu and hours, and start with 30 days free. No card on this page.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="Get set up | AloChef"><meta property="og:description" content="Set up AloChef for your restaurant. Pick Marco or Sofia, share your menu and hours, and start with 30 days free. No card on this page.">
+<meta property="og:url" content="https://alochef.ai/onboarding"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/onboarding.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><section class="ob">
+ <div class="ob-head"><p class="eyebrow">Get set up</p><h1>Your phone, <em>answered</em> your way.</h1><p class="lede">Tell us about the restaurant once. We use it to prepare your voice, your menu and the test call we run with you before guests ever hear it. The first 30 days are free, and we do not take a card on this page.</p></div>
+ <div class="resume" id="resume" hidden><span><strong>Welcome back.</strong> Your answers were saved on this device, so you can pick up where you left off.</span><button class="ghost" type="button" id="startOver">Start over</button></div>
+ <div class="ob-grid">
+  <aside class="ob-rail" aria-label="Setup progress">
+   <p class="eyebrow">Setup</p><p class="ob-count" id="railCount">Step 1 of 7</p>
+   <p class="ob-sub" id="railSub">About five minutes. You can stop and come back.</p>
+   <div class="bar" role="progressbar" aria-label="Setup progress" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="bar"><i id="barFill"></i></div>
+   <ol class="steps" id="steps"></ol>
+   <p class="ob-note">Want to hear it first? Call our AI demo line at <a href="tel:+15205186169">(520) 518-6169</a>. Prefer a person? Write to <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">support@alochef.ai</a>.</p>
+  </aside>
+  <div class="card">
+  <form id="obForm" novalidate>
+   <section class="panel" data-panel="0" aria-labelledby="h0">
+    <p class="eyebrow">The restaurant</p><h2 id="h0" tabindex="-1">Where will AloChef <em>answer</em>?</h2>
+    <p class="sub">Start with one location. If you run more than one, tell us here and we will map the rest with you.</p>
+    <div class="fields">
+     <div class="field wide"><label for="restaurant">Restaurant name</label><input id="restaurant" name="restaurant" autocomplete="organization" maxlength="90" required></div>
+     <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="60" required></div>
+     <div class="field"><label for="locations">How many locations?</label><select id="locations" name="locations"><option value="1 location">1 location</option><option value="2 to 4 locations">2 to 4 locations</option><option value="5 or more locations">5 or more locations</option></select></div>
+     <div class="field"><label for="website">Website <span class="hint">(optional)</span></label><input id="website" name="website" type="url" inputmode="url" placeholder="https://yourrestaurant.com" maxlength="220"></div>
+     <div class="field"><label for="google">Google listing link <span class="hint">(optional)</span></label><input id="google" name="google" type="url" inputmode="url" placeholder="Paste the link if you have it" maxlength="300"></div>
+    </div>
+   </section>
+
+   <section class="panel" data-panel="1" aria-labelledby="h1" hidden>
+    <p class="eyebrow">You</p><h2 id="h1" tabindex="-1">Who should we <em>work with</em>?</h2>
+    <p class="sub">One person who knows the menu and the phones is plenty. We will keep the back and forth short.</p>
+    <div class="fields">
+     <div class="field"><label for="contact">Your name</label><input id="contact" name="contact" autocomplete="name" maxlength="80" required></div>
+     <div class="field"><label for="role">Your role</label><select id="role" name="role"><option>Owner</option><option>General manager</option><option>Manager</option><option>Operations</option><option>Other</option></select></div>
+     <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="160" required></div>
+     <div class="field"><label for="mobile">Mobile</label><input id="mobile" name="mobile" type="tel" autocomplete="tel" maxlength="24" required><p class="hint">For setup only. No marketing texts.</p></div>
+    </div>
+   </section>
+
+   <section class="panel" data-panel="2" aria-labelledby="h2" hidden>
+    <p class="eyebrow">The voice</p><h2 id="h2" tabindex="-1">Pick who <em>picks up</em>.</h2>
+    <p class="sub">Both answer in English and Spanish. You can change your mind after the test call.</p>
+    <fieldset><legend>Voice</legend><div class="choices">
+     <label class="choice"><input type="radio" name="voice" value="Marco" checked><span class="tag">Voice one</span><strong>Marco</strong><span>Warm and steady. Sounds like the person who has worked your counter for years.</span></label>
+     <label class="choice"><input type="radio" name="voice" value="Sofia"><span class="tag">Voice two</span><strong>Sofia</strong><span>Bright and calm. Clear on a loud Friday night, patient with a long order.</span></label>
+    </div></fieldset>
+    <fieldset><legend>Languages your callers use</legend><div class="checks">
+     <label class="check"><input type="checkbox" name="languages" value="English" checked><span>English</span></label>
+     <label class="check"><input type="checkbox" name="languages" value="Spanish" checked><span>Spanish</span></label>
+    </div><p class="err" id="langErr" hidden>Pick at least one language.</p></fieldset>
+    <div class="field"><label for="greeting">Anything the greeting should say? <span class="hint">(optional)</span></label><textarea id="greeting" name="greeting" maxlength="240" placeholder="For example, mention the neighborhood, or that pickup is at the side door."></textarea></div>
+   </section>
+
+   <section class="panel" data-panel="3" aria-labelledby="h3" hidden>
+    <p class="eyebrow">Menu and hours</p><h2 id="h3" tabindex="-1">What callers can <em>order</em>.</h2>
+    <p class="sub">A link is fastest. If your menu lives on paper or in your point of sale, say so and we will sort it out together.</p>
+    <div class="fields">
+     <div class="field wide"><label for="menu">Menu link <span class="hint">(optional)</span></label><input id="menu" name="menu" type="url" inputmode="url" placeholder="https://yourrestaurant.com/menu" maxlength="300"><p class="hint">This preview does not upload files. You can attach a menu when you email your setup, or bring it to the setup call.</p></div>
+     <div class="field wide"><label for="hours">Hours</label><textarea id="hours" name="hours" maxlength="300" required placeholder="For example, Monday to Thursday 11 to 9, Friday and Saturday 11 to 10, Sunday 12 to 8."></textarea></div>
+    </div>
+    <fieldset class="ob-mt-26"><legend>What do callers ask for?</legend><div class="checks">
+     <label class="check"><input type="checkbox" name="services" value="Pickup orders" checked><span>Pickup orders</span></label>
+     <label class="check"><input type="checkbox" name="services" value="Delivery questions"><span>Delivery questions</span></label>
+     <label class="check"><input type="checkbox" name="services" value="Reservation requests"><span>Reservation requests</span></label>
+     <label class="check"><input type="checkbox" name="services" value="Catering requests"><span>Catering requests</span></label>
+     <label class="check"><input type="checkbox" name="services" value="Hours and directions"><span>Hours and directions</span></label>
+    </div></fieldset>
+    <div class="honest"><strong>We test before guests hear it.</strong>Orders reach your team by text and email today. Reservations, payments, customer memory and any point of sale route only go live after a real test with your location.</div>
+   </section>
+
+   <section class="panel" data-panel="4" aria-labelledby="h4" hidden>
+    <p class="eyebrow">Phones and point of sale</p><h2 id="h4" tabindex="-1">Where should orders <em>land</em>?</h2>
+    <p class="sub">Your team gets each order by text and email today, with the details they need to confirm it.</p>
+    <div class="fields">
+     <div class="field"><label for="phone">Restaurant phone</label><input id="phone" name="phone" type="tel" maxlength="24" required></div>
+     <div class="field"><label for="relayText">Text orders to</label><input id="relayText" name="relayText" type="tel" maxlength="24" required><p class="hint">A mobile your team actually watches.</p></div>
+     <div class="field wide"><label for="relayEmail">Email orders to</label><input id="relayEmail" name="relayEmail" type="email" maxlength="160" required></div>
+    </div>
+    <fieldset class="ob-mt-28"><legend>Your point of sale</legend><div class="choices">
+     <label class="choice"><input type="radio" name="pos" value="Square"><strong>Square</strong><span>We map and test the route with you. Nothing connects from this page.</span></label>
+     <label class="choice"><input type="radio" name="pos" value="Clover"><strong>Clover</strong><span>We map and test the route with you. Nothing connects from this page.</span></label>
+     <label class="choice"><input type="radio" name="pos" value="Toast"><strong>Toast</strong><span>We map and test the route with you. Nothing connects from this page.</span></label>
+     <label class="choice"><input type="radio" name="pos" value="Something else"><strong>Something else</strong><span>Tell us on the setup call and we will give you a straight answer.</span></label>
+     <label class="choice"><input type="radio" name="pos" value="No point of sale" checked><strong>None yet</strong><span>Text and email relay works on its own. Plenty of shops start here.</span></label>
+    </div></fieldset>
+   </section>
+
+   <section class="panel" data-panel="5" aria-labelledby="h5" hidden>
+    <p class="eyebrow">The plan</p><h2 id="h5" tabindex="-1">Start with <em>30 days free</em>.</h2>
+    <p class="sub">Pick the closest fit. No card on this page, and we will confirm the plan with you before any billing exists.</p>
+    <fieldset><legend class="sr">Plan</legend><div class="choices three">
+     <label class="choice"><input type="radio" name="plan" value="Pay As You Grow, $99 a month plus 5% of completed phone orders"><span class="tag">Pay As You Grow</span><span class="price">$99/mo + 5%</span><span>$99 a month plus 5% of completed phone orders. Orders by text and email, English and Spanish.</span></label>
+     <label class="choice"><input type="radio" name="plan" value="Unlimited, $399 a month" checked><span class="tag">Unlimited</span><span class="price">$399</span><span>A month. For busy phones, with your point of sale route mapped and tested before you start.</span></label>
+     <label class="choice"><input type="radio" name="plan" value="Groups, contact us"><span class="tag">Groups</span><span class="price">Contact us</span><span>Five or more locations. One setup, priced around your call volume.</span></label>
+    </div></fieldset>
+    <div class="honest"><strong>Plain terms.</strong>Every plan starts with 30 days free. What a plan includes at your location depends on the test we run together, and we will put that in writing before you pay anything.</div>
+   </section>
+
+   <section class="panel" data-panel="6" aria-labelledby="h6" hidden>
+    <p class="eyebrow">Review</p><h2 id="h6" tabindex="-1">Does this sound <em>right</em>?</h2>
+    <p class="sub">Check it the way you would check a ticket before it fires. Anything off, tap edit.</p>
+    <dl class="summary" id="summary"></dl>
+    <div class="honest"><strong>Honest preview.</strong>This page saves your answers on this device only. Nothing has been sent to AloChef yet, no account exists, and no card was taken. Finish and you go straight to your dashboard, where the setup email and call are ready when you are.</div>
+   </section>
+
+   <section class="panel" data-panel="7" aria-labelledby="h7" hidden>
+    <div class="done-mark" aria-hidden="true">✓</div>
+    <p class="eyebrow">Ready</p><h2 id="h7" tabindex="-1">Your setup is <em>ready to send</em>.</h2>
+    <p class="sub" id="doneSub">Send it to us and we will prepare your voice and menu, then run a test call with you. Guests hear nothing until you like what you hear.</p>
+    <div class="actions">
+     <a class="btn btn-lime" id="mailBtn" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email this to AloChef</a>
+     <a class="btn btn-outline" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book the setup call</a>
+     <button class="btn btn-outline" type="button" id="copyBtn">Copy the summary</button>
+    </div>
+    <div class="email-end" data-email-block><span class="email-address">support@alochef.ai</span><span class="email-options"><a id="mailAppBtn" href="mailto:support@alochef.ai">Use mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></div>
+    <p class="hint" id="copyMsg" role="status"></p>
+    <div class="honest"><strong>What happens next.</strong>We read your menu, prepare Marco or Sofia in English and Spanish, and test real calls with your team. Orders relay by text and email today. Anything deeper, like a point of sale route or payments, waits for that location test.</div>
+   </section>
+
+   <div class="navrow" id="navrow">
+    <button class="btn btn-outline" type="button" id="back" hidden>Back</button>
+    <div class="right"><span class="hint" id="saved" role="status"></span><button class="btn btn-lime" type="button" id="next">Continue</button></div>
+   </div>
+  </form>
+  </div>
+ </div>
+</section>
+<script src="/onboarding.js" defer></script>
+</main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+</body>
+</html>

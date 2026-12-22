@@ -1,0 +1,39 @@
+/* /order — customer door stub (Dec 22). Same tokens and type as the site;
+   the chat card borrows the phone screen palette from the homepage stage.
+   Stub only: no ordering logic, the input is a disabled shell. */
+.order-page h1 { max-width: 14ch; }
+
+.order-chat {
+  --ph-ink: #1C1A16; --ph-muted: #575149; --ph-line: rgba(28, 26, 22, .11); --ph-bubble: #ECE8DE;
+  margin: 44px 0 0; max-width: 620px; color: var(--ph-ink);
+  background: #FBF9F4; border: 1px solid var(--line-strong); border-radius: 28px; padding: 18px 18px 16px;
+  box-shadow: 0 40px 80px -48px rgba(20, 18, 14, .55), 0 16px 32px -24px rgba(20, 18, 14, .3);
+}
+.oc-top { display: flex; justify-content: space-between; align-items: center; padding: 2px 4px 14px; border-bottom: 1px solid var(--ph-line); }
+.oc-live { display: inline-flex; align-items: center; gap: 8px; font: 500 11px/1 var(--f-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ph-ink); }
+.oc-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 1px color-mix(in oklab, var(--accent) 55%, var(--ph-ink)); }
+.oc-tag { font: 500 10.5px/1 var(--f-mono); letter-spacing: .07em; text-transform: uppercase; color: var(--ph-muted); border: 1px solid var(--ph-line); border-radius: 999px; padding: 5px 9px; }
+.oc-log { display: flex; flex-direction: column; gap: 9px; padding: 16px 2px 18px; }
+.oc-bub { margin: 0; max-width: 82%; width: fit-content; font-size: 15px; line-height: 1.42; padding: 9px 13px; border-radius: 18px; text-wrap: pretty; }
+.oc-ai { background: var(--ph-bubble); border-bottom-left-radius: 6px; }
+.oc-me { align-self: flex-end; background: var(--ph-ink); color: #F4EFE3; border-bottom-right-radius: 6px; }
+.oc-form { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--ph-line); }
+.oc-input { flex: 1 1 auto; min-width: 0; height: 40px; border: 0; background: transparent; font: 500 15px/1.2 var(--f-display); color: var(--ph-ink); }
+.oc-input:disabled { color: var(--ph-muted); opacity: 1; cursor: not-allowed; }
+.oc-input::placeholder { color: var(--ph-muted); opacity: 1; }
+.oc-send { flex: none; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  background: var(--accent); color: var(--accent-ink); border: 1px solid color-mix(in oklab, var(--accent) 60%, var(--ph-ink)); }
+.oc-send:disabled { color: var(--accent-ink); opacity: .55; }
+.oc-note { margin: 12px 4px 0; font: 500 11.5px/1.4 var(--f-mono); letter-spacing: .04em; color: var(--ph-muted); }
+
+.order-steps { list-style: none; margin: 64px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.order-steps li { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 26px 26px 28px; }
+.os-n { display: inline-block; font: 500 12px/1 var(--f-mono); letter-spacing: .07em; background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 5px 10px; }
+.order-steps h2 { font-size: 23px; line-height: 1.15; letter-spacing: -.022em; font-weight: 600; margin: 20px 0 10px; }
+.order-steps p { margin: 0; color: var(--muted); font-size: 15.5px; line-height: 1.55; text-wrap: pretty; }
+
+@media (max-width: 760px) {
+  .order-steps { grid-template-columns: 1fr; margin-top: 48px; }
+  .order-chat { margin-top: 32px; border-radius: 24px; padding: 14px 14px 12px; }
+  .oc-bub { max-width: 90%; font-size: 14.5px; }
+}

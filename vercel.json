@@ -1,0 +1,95 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "echo static preview",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/cms",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/blog",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/cms/restaurant-phone-order-system-ai-vs-call-center-2026",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/cms/toast-pos-ai-integration-automated-phone-orders",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/cms/reduce-restaurant-missed-calls-increase-revenue",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/cms/ai-phone-answering-for-restaurants-complete-guide-2026",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/cms/missed-phone-orders-cost-calculator-restaurant-revenue",
+      "destination": "/blog",
+      "permanent": false
+    },
+    {
+      "source": "/cms/best-ai-voice-assistant-restaurant-2026-comparison",
+      "destination": "/blog",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-iFR7Y4pVXfrZXqjAYM56Rf/llOCcjcaQwSO6a97mp3Y=' 'sha256-czyp1hxn8HigebB1Nq7GwNZjs/LBzpArlJrE7CG2rSg='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://framerusercontent.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        }
+      ]
+    },
+    {
+      "source": "/og.png",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
+}

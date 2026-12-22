@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy policy | AloChef</title>
+<meta name="description" content="How AloChef handles restaurant, caller, recording, transcript and website information.">
+<link rel="canonical" href="https://alochef.ai/privacy">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="Privacy policy | AloChef"><meta property="og:description" content="How AloChef handles restaurant, caller, recording, transcript and website information.">
+<meta property="og:url" content="https://alochef.ai/privacy"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css">
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><section class="page"><p class="eyebrow">Legal</p><h1>Privacy policy.</h1>
+ <div class="prose">
+<p><strong>Last updated:</strong> December 10, 2026</p>
+<p>AloChef helps restaurants answer phone calls in English and Spanish. This policy covers our website, demos, accounts, and the calls, texts, emails, and relays handled through AloChef. We are based in Los Angeles, California. Questions go to <a href="mailto:support@alochef.ai">support@alochef.ai</a>.</p>
+
+<h2>1. Our role</h2>
+<p>For a restaurant's callers, the restaurant usually decides what its phone line asks and how a request is fulfilled. AloChef processes caller information for that restaurant. For our own website, sales, billing, and account records, AloChef decides how the information is used.</p>
+<p>If you called a restaurant and want that restaurant to correct or delete its guest record, contact the restaurant as well as us. We will help the restaurant with a valid request where the law and our contract require it.</p>
+
+<h2>2. Information we collect</h2>
+<p><strong>Restaurant and account information.</strong> Names, work emails, phone numbers, locations, roles, menus, hours, prices, policies, relay contacts, setup notes, support messages, plan and billing status, and the last details a payment provider lets us see. We do not need or store full payment card numbers in AloChef.</p>
+<p><strong>Caller and guest information.</strong> The calling and called numbers, date, time, duration, language, recording and transcript when enabled, name, order or reservation request, party size, pickup time, address if a guest gives one for a supported request, allergy or special request notes, callback details, text and email relay status, and what the system understood from the call.</p>
+<p><strong>Website and technical information.</strong> Pages requested, time, browser and device type, internet address, referring page, errors, and security logs from our hosting providers. If you book a demo, Calendly gives us the booking details you enter. If you email us, we receive your email and anything you attach.</p>
+<p><strong>Connected tools.</strong> When a restaurant connects a phone, point of sale, reservation, ordering, or similar tool, we may receive the menu, location, order, guest, and status information needed for the feature that has actually been set up and proved.</p>
+
+<h2>3. Recordings, transcripts, and sensitive details</h2>
+<p>A call may be recorded and transcribed depending on the location setup. The greeting should say the caller is speaking with AI and give a recording notice where required. The restaurant is responsible for consent for its line and staff.</p>
+<p>Please do not say a Social Security number, government ID, password, medical record, or full payment card number on an AloChef call. An allergy note may be needed for an order, but it should be limited to the food request. AloChef is not built to identify a person from a voiceprint.</p>
+
+<h2>4. How we use information</h2>
+<p>We use information to answer and route calls, understand English and Spanish, capture and relay requests, show the restaurant its calls, provide support, set up locations, bill accounts, prevent abuse and fraud, debug failures, measure reliability, meet legal duties, and improve prompts, voices, and product quality.</p>
+<p>We do not sell personal information. We do not use identifiable calls for unrelated advertising. We do not use identifiable recordings and transcripts to train a general AI model without the restaurant's permission. We may use aggregated or de identified counts, error patterns, and reliability measures.</p>
+
+<h2>5. Who receives information</h2>
+<p>The restaurant and its authorized team receive their call logs, transcripts, recordings where enabled, and relays. Service providers receive only what they need for their job. Depending on the setup, these can include Vapi for voice calls, OpenAI for language processing, Deepgram for transcription, Vapi or ElevenLabs voices, Supabase for application data, Vercel for hosting, Calendly for demo booking, Stripe for subscription billing, Google for fonts or business tools, and phone, text, email, point of sale, reservation, and security providers chosen for a location.</p>
+<p>We may disclose information when the law requires it, to protect people or the service, to investigate abuse, or as part of a sale or reorganization of the business. A buyer would still have to honor this policy for information already collected, unless we give notice and obtain any consent the law requires.</p>
+
+<h2>6. Texts and email</h2>
+<p>AloChef texts and emails are meant to relay a request, confirm a setup step, support an account, or send another transactional message the restaurant configured. Mobile numbers and text consent are not sold or shared for another company's marketing. A person can reply STOP to stop texts where that control is supported, or contact the restaurant or us. Stopping staff relays can break the service for that location.</p>
+
+<h2>7. How long we keep it</h2>
+<p>Our default is to keep call recordings and transcripts for 90 days, then delete or de identify them unless the restaurant's written setup, a dispute, a security investigation, or the law requires longer. Relay and call metadata may be kept for 12 months for support and reliability. Account, contract, tax, and billing records may be kept for seven years. Backups roll off on their normal cycle and are not used as a live archive.</p>
+<p>When a restaurant leaves, we will delete or return its service data on a reasonable written request, subject to the records above and legal duties.</p>
+
+<h2>8. Cookies and analytics</h2>
+<p>This website does not run advertising cookies or website analytics. It does not save the day or night choice in browser storage. The hosting provider still creates ordinary server logs, and Google Fonts receives the browser request needed to deliver fonts. Calendly, Instagram, Stripe, and other sites we link to have their own cookies and policies.</p>
+<p>If we add analytics later, we will update this policy before or when it starts and provide any choice the law requires.</p>
+
+<h2>9. Your choices and California rights</h2>
+<p>Depending on where you live and whether a privacy law applies to AloChef or the restaurant, you may ask to know, access, correct, delete, or receive a copy of personal information, limit certain sensitive information, or opt out of sale or sharing. We do not sell personal information and we do not share it for cross context behavioral advertising.</p>
+<p>California residents may also ask for the categories of information collected, sources, purposes, and categories of recipients, and may not be treated unfairly for making a valid request. Email <a href="mailto:support@alochef.ai">support@alochef.ai</a> with the restaurant, phone number or email involved, approximate date, and what you want. We may verify identity and may need the restaurant to decide a request about its guest record. An authorized agent may act where the law allows.</p>
+
+<h2>10. Children</h2>
+<p>AloChef accounts are for businesses and adults. The website and service are not directed to children under 13. A child may be heard if someone calls a restaurant, but restaurants should not use AloChef to knowingly collect a child's personal information. Contact us if you believe a child provided information that should be deleted.</p>
+
+<h2>11. Security</h2>
+<p>We use access controls, provider security features, encrypted connections where supported, limited staff access, and logging appropriate to a small company. No phone, email, text, or internet system can promise perfect security. Restaurants must protect their accounts, relay inboxes, phones, and staff access and tell us quickly about a suspected incident.</p>
+
+<h2>12. Where information is processed</h2>
+<p>AloChef is based in the United States. Our providers may process information in the United States and other countries where they operate. We use contracts and safeguards appropriate to the provider and the information.</p>
+
+<h2>13. Changes and contact</h2>
+<p>We will update the date above when this policy changes. For a material change, we will give reasonable notice on the website, by email, or in the service. Questions and privacy requests go to <a href="mailto:support@alochef.ai">support@alochef.ai</a>, AloChef, Los Angeles, California.</p>
+</div></section></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+</body>
+</html>

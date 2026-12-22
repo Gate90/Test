@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Delivery App Commission Calculator, Free | AloChef</title>
+<meta name="description" content="Free DoorDash, Uber Eats and Grubhub commission calculator. Fees per order, month and year at published rates, next to a direct phone order.">
+<link rel="canonical" href="https://alochef.ai/tools/delivery-commission-calculator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="Delivery App Commission Calculator, Free | AloChef"><meta property="og:description" content="Free DoorDash, Uber Eats and Grubhub commission calculator. Fees per order, month and year at published rates, next to a direct phone order.">
+<meta property="og:url" content="https://alochef.ai/tools/delivery-commission-calculator"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://alochef.ai/tools/delivery-commission-calculator#app", "name": "Delivery app commission calculator", "url": "https://alochef.ai/tools/delivery-commission-calculator", "description": "Free DoorDash, Uber Eats and Grubhub commission calculator. Fees per order, month and year at published rates, next to a direct phone order.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AloChef", "url": "https://alochef.ai/"}}, {"@type": "FAQPage", "@id": "https://alochef.ai/tools/delivery-commission-calculator#faq", "mainEntity": [{"@type": "Question", "name": "What commission does DoorDash charge restaurants?", "acceptedAnswer": {"@type": "Answer", "text": "DoorDash's published Marketplace rates are 15% on Basic, 25% on Plus and 30% on Premier for delivery orders, and 6% for pickup on every plan."}}, {"@type": "Question", "name": "What does Uber Eats charge restaurants?", "acceptedAnswer": {"@type": "Answer", "text": "Uber Eats lists a 20% marketplace fee on Lite, 25% on Plus and 30% on Premium, with a 7% pickup fee when in app prices match in store. Lite is lower in some cities."}}, {"@type": "Question", "name": "How much does Grubhub take?", "acceptedAnswer": {"@type": "Answer", "text": "Grubhub lists a marketing commission of 5% on Basic, 15% on Plus and 20% on All-access, plus a Grubhub Delivery fee that starts at 10% if their drivers deliver. Payment processing is extra."}}, {"@type": "Question", "name": "Are card processing fees included?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every channel, including direct phone orders, has card processing. We leave it out so the comparison stays apples to apples."}}, {"@type": "Question", "name": "What does a direct phone order cost on AloChef?", "acceptedAnswer": {"@type": "Answer", "text": "On Entry, 5% of the completed order plus the $99 monthly plan. On Unlimited, $399 a month flat with no per order fee."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alochef.ai/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://alochef.ai/tools"}, {"@type": "ListItem", "position": 3, "name": "Delivery app commission calculator", "item": "https://alochef.ai/tools/delivery-commission-calculator"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><article class="page wide tool-page">
+ <p class="crumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/tools">Free tools</a><span aria-hidden="true"> / </span><span>Delivery app commission calculator</span></p>
+ <p class="eyebrow">Free tool · Money</p>
+ <h1>DoorDash, Uber Eats and Grubhub commission calculator</h1>
+ <div class="answer"><p class="t-k">The short answer</p><p>Delivery apps charge a percent of each order&#x27;s subtotal. At published rates, DoorDash takes 15%, 25% or 30% on delivery and 6% on pickup; Uber Eats 20%, 25% or 30% and 7% on pickup; Grubhub a 5%, 15% or 20% marketing commission plus a delivery fee starting at 10%. On 400 orders a month at $32 with 20% pickup, DoorDash Plus takes about $2,714 a month. The same orders taken by phone on AloChef Entry cost $739.</p></div>
+ <section class="t-tool stack" aria-label="Delivery app commission calculator"><div class="t-panel"><h2 class="t-h">Your orders</h2><form class="t-form" data-tool="delivery" novalidate><div class="t-fields three">
+<div class="t-field"><label for="dcOrders">App orders per month</label><div class="t-in"><input id="dcOrders" type="number" inputmode="decimal" step="1" min="0" value="400"></div></div><div class="t-field"><label for="dcTicket">Average order subtotal</label><div class="t-in"><span class="t-pre" aria-hidden="true">$</span><input id="dcTicket" type="number" inputmode="decimal" step="0.5" min="0" value="32"></div></div><div class="t-field"><label for="dcPickup">Share that are pickup</label><div class="t-in"><input id="dcPickup" type="number" inputmode="decimal" step="1" min="0" max="100" value="20"><span class="t-suf" aria-hidden="true">%</span></div></div></div></form>
+<p class="t-say"><strong>Monthly order value: <span id="dcGross"></span></strong></p><p class="t-say" id="dcSay" aria-live="polite"></p></div>
+<div class="t-panel"><h2 class="t-h">What each channel takes</h2><div class="t-scroll"><table class="t-table t-stack"><caption>Fees on your orders at each platform's published rate. Delivery rate / pickup rate.</caption>
+<thead><tr><th>Channel and plan</th><th class="num">Rate</th><th class="num">Per order</th><th class="num">Per month</th><th class="num">Per year</th><th class="num">You keep a month</th></tr></thead><tbody id="dcBody"></tbody></table></div>
+<p class="t-src">Card processing isn't included for any channel. Direct phone orders are pickup or your own delivery, so add your driver cost if you deliver. AloChef pricing used here: Entry is $99 a month plus 5% of completed phone orders. Unlimited is $399 a month. Groups of 5 or more locations, contact us. Every plan starts with 30 days free.</p></div></section>
+ <section class="prose t-explain"><h2>How the math works</h2><div class="t-box">Blended rate = delivery rate × (1 − pickup share) + pickup rate × pickup share
+Fee per order = subtotal × blended rate
+Fee per month = fee per order × orders
+You keep = orders × subtotal − fees
+AloChef Entry = $99 + 5% of order value; Unlimited = $399</div><h3>Worked example</h3><p>400 orders a month at $32 is $12,800. On DoorDash Plus with 20% pickup, the blended rate is 25% × 0.8 + 6% × 0.2 = 21.2%, so each order costs $6.78 and the month costs <strong>$2,714</strong> ($32,563 a year). You keep $10,086. Taken as direct phone orders on AloChef Entry, the same $12,800 costs $99 + $640 = <strong>$739</strong>, which is $1.85 an order. That's about <strong>$1,975 a month</strong> more in your pocket, before card processing.</p><h2>The honest comparison</h2><p>Apps bring you customers you might not reach, and that has value. The real question owners ask is narrower: for a regular who'd happily call you, what does each channel cost? A phone order that gets answered costs you the phone line and your staff time, or 5% on AloChef Entry. A phone order that rings out costs you the whole order. Run that side with the <a href="/tools/missed-call-revenue-calculator">missed call calculator</a>.</p><h2>Getting more orders direct</h2><p>Put your phone number on your bags, your Google listing and your menu. Answer it every time, including the rush. Price the menu for each channel with the <a href="/tools/menu-price-calculator">menu price calculator</a>, and <a href="/#demo">hear how AloChef takes a phone order</a>.</p></section>
+ <nav class="more" aria-label="More free tools"><h2>More free tools</h2><ul><li><a href="/tools/missed-call-revenue-calculator"><span class="more-n">Phone and AI</span><span>Missed call revenue calculator</span></a></li><li><a href="/tools/ai-phone-answering-roi-calculator"><span class="more-n">Phone and AI</span><span>AI phone answering ROI calculator</span></a></li><li><a href="/tools/menu-price-calculator"><span class="more-n">Money</span><span>Menu price calculator</span></a></li><li><a href="/tools/food-cost-calculator"><span class="more-n">Money</span><span>Food cost calculator</span></a></li><li><a href="/tools"><span class="more-n">All</span><span>See all 21 free restaurant tools</span></a></li></ul></nav>
+ <section class="faq" aria-labelledby="faqH"><h2 id="faqH">Questions owners ask</h2><h3>What commission does DoorDash charge restaurants?</h3><p>DoorDash's published Marketplace rates are 15% on Basic, 25% on Plus and 30% on Premier for delivery orders, and 6% for pickup on every plan.</p><h3>What does Uber Eats charge restaurants?</h3><p>Uber Eats lists a 20% marketplace fee on Lite, 25% on Plus and 30% on Premium, with a 7% pickup fee when in app prices match in store. Lite is lower in some cities.</p><h3>How much does Grubhub take?</h3><p>Grubhub lists a marketing commission of 5% on Basic, 15% on Plus and 20% on All-access, plus a Grubhub Delivery fee that starts at 10% if their drivers deliver. Payment processing is extra.</p><h3>Are card processing fees included?</h3><p>No. Every channel, including direct phone orders, has card processing. We leave it out so the comparison stays apples to apples.</p><h3>What does a direct phone order cost on AloChef?</h3><p>On Entry, 5% of the completed order plus the $99 monthly plan. On Unlimited, $399 a month flat with no per order fee.</p></section>
+ <div class="t-sources"><p><strong>Sources</strong></p><p>DoorDash Marketplace: Basic 15%, Plus 25%, Premier 30% on delivery; pickup 6% on every plan; plans for restaurants with 75 or fewer US locations. <a href="https://get.doordash.com/en-us/pricing" rel="noopener">get.doordash.com/en-us/pricing</a>, checked December 21, 2026.</p><p>Uber Eats Marketplace: Lite 20%, Plus 25%, Premium 30% marketplace fee; 7% pickup fee with validated in store pricing, 10% without. Lite is lower in some cities (for example 15% in Los Angeles County). <a href="https://merchants.ubereats.com/us/en/pricing/" rel="noopener">merchants.ubereats.com/us/en/pricing</a>, checked December 21, 2026.</p><p>Grubhub: marketing commission Basic 5%, Plus 15%, All-access 20%; Grubhub Delivery fee starts at 10%; payment processing not included. We add the 10% starting delivery fee to delivery orders. <a href="https://get.grubhub.com/grubhub-pricing-and-fees/" rel="noopener">get.grubhub.com/grubhub-pricing-and-fees</a>, checked December 21, 2026.</p></div>
+ <aside class="page-cta"><p class="eyebrow">Ready when you are</p><h2>Let AloChef handle the <em>calls</em>.</h2><p>Answers the phone, handles common questions, and relays the order to your team by text and email today. The first 30 days are free.</p><div class="cta-row"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a><a class="btn btn-outline" href="/#pricing">See pricing</a></div></aside>
+</article></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+</body>
+</html>

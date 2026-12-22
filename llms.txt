@@ -1,0 +1,60 @@
+# AloChef
+
+> AloChef is an AI phone agent for restaurants, based in Los Angeles, California. In 11 pilot restaurants on Clover and Square it answers calls and handles common questions in English and Spanish. Orders are relayed to the team by text and email today. POS order routes are being connected and are mapped before a demo. No POS route is called live until a real order proves it.
+
+## Pricing
+- Entry (Pay As You Grow): $99 a month plus 5% of completed phone orders, orders relayed by text and email, English and Spanish
+- Unlimited: $399 a month, unlimited calls, full reservations
+- Groups: contact us for 5 or more locations
+- Every plan starts with 30 days free
+
+## Contact
+- Website: https://alochef.ai/
+- Email: support@alochef.ai
+- Book a demo: https://calendly.com/alochef-support/30min
+- Location: Los Angeles, California
+
+## Pages
+- https://alochef.ai/
+- https://alochef.ai/blog
+- https://alochef.ai/founder-story
+- https://alochef.ai/contact
+- https://alochef.ai/terms
+- https://alochef.ai/privacy
+- https://alochef.ai/cms/bilingual-ai-phone-answering-restaurants
+- https://alochef.ai/cms/restaurant-answering-service-cost-per-month
+- https://alochef.ai/cms/ai-receptionist-for-restaurants-voicemail
+- https://alochef.ai/cms/stop-missing-catering-calls
+- https://alochef.ai/cms/after-hours-phone-orders-restaurants
+- https://alochef.ai/cms/ai-phone-answering-vs-hiring-a-host
+- https://alochef.ai/cms/spanish-speaking-customers-choose-restaurant
+- https://alochef.ai/cms/ai-restaurant-phone-etiquette
+- https://alochef.ai/cms/restaurant-phone-line-busy
+- https://alochef.ai/cms/ai-phone-ordering-for-pizzerias
+
+## Free tools
+- https://alochef.ai/tools: free restaurant calculators and tools, no sign up
+- https://alochef.ai/tools/missed-call-revenue-calculator: Missed call revenue calculator. Puts a dollar figure on unanswered calls per week, month and year.
+- https://alochef.ai/tools/ai-phone-answering-roi-calculator: AI phone answering ROI calculator. Recovered orders, AloChef cost on both plans, net gain and payback.
+- https://alochef.ai/tools/after-hours-revenue-calculator: After hours revenue calculator. Estimates the orders lost to calls that come in while you're closed.
+- https://alochef.ai/tools/phone-greeting-generator: Restaurant phone greeting generator. Open, after hours, holiday, busy night, catering and AI scripts under 20 seconds.
+- https://alochef.ai/tools/review-reply-generator: Google review reply generator. Three reply drafts for any star rating and complaint, ready to paste.
+- https://alochef.ai/tools/food-cost-calculator: Food cost calculator. Plate food cost percent and weekly or monthly food cost from inventory.
+- https://alochef.ai/tools/menu-price-calculator: Menu price calculator. Turns plate cost and target food cost into a rounded menu price.
+- https://alochef.ai/tools/recipe-cost-calculator: Recipe cost calculator. Ingredient by ingredient recipe cost with trim yield and cost per serving.
+- https://alochef.ai/tools/labor-cost-calculator: Labor cost calculator. Labor cost percent, prime cost and sales per labor hour.
+- https://alochef.ai/tools/delivery-commission-calculator: Delivery app commission calculator. DoorDash, Uber Eats and Grubhub fees per order, month and year, next to a direct phone order.
+- https://alochef.ai/tools/tip-pool-calculator: Tip pool calculator. Splits tips by hours, by points, or by tip out percent, person by person.
+- https://alochef.ai/tools/pour-cost-calculator: Pour cost calculator. Cost per drink, pour cost percent and the price for a target percent.
+- https://alochef.ai/tools/catering-quantity-calculator: Catering quantity calculator. Guest count to pounds and half trays for mains, rice, sides and dessert.
+- https://alochef.ai/tools/catering-pricing-calculator: Catering pricing calculator. Food, labor, rentals, delivery and overhead to a per person price.
+- https://alochef.ai/tools/catering-quote-generator: Catering quote generator. Up to three per person packages with add ons, totals and a valid until date.
+- https://alochef.ai/tools/beo-generator: Banquet event order (BEO) generator. A printable BEO with timeline, menu, staffing, rentals, allergies and signatures.
+- https://alochef.ai/tools/restaurant-seo-audit: Restaurant SEO audit. Runs a real check of your Google listing and website and scores it out of 100.
+- https://alochef.ai/tools/pizza-dough-calculator: Pizza dough calculator. Baker's percent dough batches: flour, water, yeast, salt, sugar and oil in grams and kilograms.
+- https://alochef.ai/tools/pizzeria-opening-cost-calculator: Pizzeria opening cost calculator. A low to high opening budget for a takeout, fast casual or full service pizzeria, line by line.
+- https://alochef.ai/tools/review-catch-up-calculator: Review catch up calculator. How many new 5 star reviews it takes to reach a target rating or pass a competitor, and how long.
+- https://alochef.ai/tools/restaurant-break-even-calculator: Restaurant break even calculator. Break even sales per month and per day, and the orders a day you need to cover your costs.
+
+## Founder
+Jay Trabelsi is the founder of AloChef. He has worked in restaurants for over a decade, from dishwasher to general manager, and built AloChef after watching phones ring out during Friday night rushes.

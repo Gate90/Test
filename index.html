@@ -1,75 +1,487 @@
-<!DOCTYPE html>
-<html lang="en" dir="ltr">
-
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <title>Rainman site</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AloChef.ai — AI phone answering for restaurants</title>
+<meta name="description" content="AloChef answers the phone, handles common questions, and captures the order for your team, in English and Spanish.">
+<link rel="canonical" href="https://alochef.ai/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="AloChef.ai, AI phone answering for restaurants">
+<meta property="og:description" content="AloChef answers the phone, handles common questions, and captures the order for your team, in English and Spanish.">
+<meta property="og:url" content="https://alochef.ai/"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AloChef","url":"https://alochef.ai/","email":"support@alochef.ai","sameAs":["https://www.instagram.com/alochef.official/"],"address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"}}</script>
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js" } }
+</script>
+<link rel="stylesheet" href="/site.css">
+<meta property="og:image" content="https://alochef.ai/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="AloChef.ai, AI phone answering for restaurants">
 </head>
+<body class="has-band">
 
-<body>
-  <table cellspacing="20" <tr>
-    <td><img src="rainman image.jpg" width="200" height="121" alt="Rainman"></td>
-    <td>
-      <p><em>founder and ceo of <strong><a href="https://techcrunch.com/">techcrunch</a></strong></em></p>
-      <p>"Our doubts are traitors and make us lose the good we oft might win by fearing to attempt."</p>
-    </td>
-    </tr>
+<a class="skip" href="#main">Skip to content</a>
+<div class="b2c-band" id="b2cBand" role="region" aria-label="For customers ordering food"><p>Ordering food? Text what you want. AloChef gets it.</p><a class="b2c-btn" href="/order">Order food</a></div>
+<canvas id="silk" aria-hidden="true"></canvas>
 
-  </table>
+<header class="nav">
+  <a class="logo" href="#top" aria-label="AloChef.ai home">
+    <svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai
+  </a>
+  <nav class="menu" aria-label="Primary">
+    <a href="#product">Product</a>
+    <a href="#how">How it works</a>
+    <a href="#demo">Demo</a>
+    <a href="#integrations">Integrations</a>
+    <a href="#pricing">Pricing</a>
+    <a href="/blog">Blog</a>
+  </nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
 
-  <h1> Rainman</h1>
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero-grid" id="product">
+      <div class="hero-copy" data-mask>
+        <p class="eyebrow hero-chip">AI phone + text + chat for restaurants</p>
+        <h1><span class="ln"><span>Your restaurant,</span></span><span class="ln"><span>on every <em>AI.</em></span></span></h1>
+        <p class="sub">AloChef answers your phone, replies to your texts, runs your website chat, and puts your menu inside ChatGPT, Claude and Muse — in English and Spanish.</p>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+          <a class="btn btn-outline" href="#demo" data-scroll="demo">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 8v8M20 11v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            See a sample call
+          </a>
+        </div>
+      </div>
 
-  <hr>
+      <div class="card-wrap" data-mask>
+        <div class="phone" id="callCard" data-status="idle" role="region" aria-label="Example call: AloChef taking a phone order">
+          <span class="side l vol-up" aria-hidden="true"></span><span class="side l vol-down" aria-hidden="true"></span><span class="side r power" aria-hidden="true"></span>
+          <div class="screen">
+            <div class="island" aria-hidden="true"></div>
+            <div class="status" aria-hidden="true">
+              <span class="status-time" id="phClock">9:41</span>
+              <span class="status-icons">
+                <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx=".8"/><rect x="4.6" y="5" width="3" height="6" rx=".8"/><rect x="9.2" y="2.6" width="3" height="8.4" rx=".8"/><rect x="13.8" y="0" width="3" height="11" rx=".8"/></svg>
+                <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.2 3.9a9 9 0 0 1 12.6 0"/><path d="M3.6 6.4a5.6 5.6 0 0 1 7.8 0"/><circle cx="7.5" cy="9.2" r="1.1" fill="currentColor" stroke="none"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".6" y=".6" width="21" height="10.8" rx="3.2" stroke="currentColor" stroke-opacity=".4" stroke-width="1.1"/><rect x="2.4" y="2.4" width="15.6" height="7.2" rx="1.8" fill="currentColor"/><path d="M23.3 4.2v3.6c.8-.3 1.3-1 1.3-1.8s-.5-1.5-1.3-1.8z" fill="currentColor" fill-opacity=".45"/></svg>
+              </span>
+            </div>
+            <div class="call-top">
+              <span class="live"><span class="dot" aria-hidden="true"></span><span id="liveText">Marco answering</span></span>
+              <div class="caller-name">Daniel R.</div>
+              <div class="caller-num">(818) 555-0142</div>
+              <span class="timer" id="callTimer" role="timer" aria-label="Call duration">00:00</span>
+            </div>
+            <div class="convo" id="convo" role="log" aria-live="polite" aria-label="Call transcript">
+              <p class="idle" id="convoIdle">Tap play to hear a call</p>
+            </div>
+            <div class="wave" id="wave" aria-hidden="true"></div>
+            <div class="controls">
+              <div class="ctl lang">
+                <span class="ctl-cap" id="capLang">Language</span>
+                <div class="seg" role="group" aria-labelledby="capLang">
+                  <button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button>
+                </div>
+              </div>
+              <button type="button" class="play" id="playBtn" aria-label="Play call">
+                <svg class="i-play" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+                <svg class="i-pause" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+                <svg class="i-replay" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M6.2 2.8v4.3h4.3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+              <div class="ctl voice">
+                <span class="ctl-cap" id="capVoice">Voice</span>
+                <div class="seg" role="group" aria-labelledby="capVoice">
+                  <button type="button" data-voice="Marco" aria-pressed="true">Marco</button><button type="button" data-voice="Sofia" aria-pressed="false">Sofia</button>
+                </div>
+              </div>
+            </div>
+            <div class="home-bar" aria-hidden="true"></div>
+          </div>
+        </div>
+        <div class="stage-cards" aria-label="Other ways customers order">
+          <div class="s-card s-text">
+            <div class="s-head"><span class="s-src">Text message</span><span class="s-time">6:58 PM</span></div>
+            <p class="s-bub s-in">Two al pastor tacos for pickup at 7:30?</p>
+            <p class="s-bub s-out">Got it. Two al pastor, ready 7:30. Pay link sent.</p>
+          </div>
+          <div class="s-card s-gpt">
+            <div class="s-head"><span class="s-src">In ChatGPT</span><span class="s-time">7:04 PM</span></div>
+            <p class="s-title"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Order placed with AloChef</p>
+            <div class="s-row"><span>Large pepperoni, garlic knots</span><span>$24.48</span></div>
+            <div class="s-row s-meta"><span>Tony's Pizzeria</span><span>Pickup 7:30</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
 
-  <h3>Books and teachings</h3>
-  <ul>
-    <li><a href="https://www.forbes.com/">rich</li></a>
-    <li>man</li>
+    <ul class="stats" data-mask aria-label="What AloChef does">
+      <li>Calls answered day and night</li>
+      <li>Texts and web chat</li>
+      <li>On ChatGPT, Claude and Muse</li>
+      <li>English and Spanish</li>
+      <li>30 days free</li>
+    </ul>
+  </section>
 
-  </ul>
-  <hr>
-  <h3>work experience </h3>
+  <section class="how" id="how" aria-labelledby="howTitle">
+    <div class="how-grid">
+      <div class="how-sticky">
+        <div class="how-head">
+          <p class="eyebrow">How it works</p>
+          <h2 id="howTitle">The call comes in. AloChef <em>handles</em> the rest.</h2>
+        </div>
+        <!-- One stage visual, swapped by the active step. Each scene is cloned into its step for mobile. -->
+        <div class="how-stage" aria-hidden="true">
+          <div class="scene s-ring on" data-scene="1">
+            <div class="ring">
+              <span class="pulse"></span><span class="pulse p2"></span>
+              <span class="handset"><svg viewBox="0 0 24 24"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg></span>
+            </div>
+            <span class="tag">Ring 1</span>
+          </div>
+          <div class="scene s-lang" data-scene="2">
+            <div class="bubbles">
+              <div class="bub en" data-b="en"><span class="lang">EN</span><span class="txt">Can I add garlic knots?</span><span class="typing"><i></i><i></i><i></i></span></div>
+              <div class="bub es" data-b="es"><span class="lang">ES</span><span class="txt">¿Tienen especiales hoy?</span><span class="typing"><i></i><i></i><i></i></span></div>
+            </div>
+          </div>
+          <div class="scene s-ticket" data-scene="3">
+            <div class="ticket">
+              <div class="t-head"><span>Pickup order</span><span>Daniel R.</span></div>
+              <div class="t-row"><span>Large Pepperoni</span><span>$18.99</span></div>
+              <div class="t-row"><span>Garlic Knots</span><span>$5.49</span></div>
+              <div class="t-row"><span>2-Liter Coke</span><span>$3.49</span></div>
+              <div class="t-row total"><span>Total</span><span>$27.97</span></div>
+            </div>
+          </div>
+          <div class="scene s-pos" data-scene="4">
+            <div class="pos">
+              <span class="pos-label">POS</span>
+              <div class="ticket">
+              <div class="t-head"><span>Pickup order</span><span>Daniel R.</span></div>
+              <div class="t-row"><span>Large Pepperoni</span><span>$18.99</span></div>
+              <div class="t-row"><span>Garlic Knots</span><span>$5.49</span></div>
+              <div class="t-row"><span>2-Liter Coke</span><span>$3.49</span></div>
+              <div class="t-row total"><span>Total</span><span>$27.97</span></div>
+            </div>
+            </div>
+            <div class="pos-chips"><span>Toast</span><span>Clover</span><span>Square</span></div>
+          </div>
+        </div>
+      </div>
 
-  <table cellspacing"10"
-  <tr>
+      <div class="how-steps">
+        <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
+        <ol class="steps">
+          <li class="step"><span class="step-num">01</span><div class="step-body"><div class="step-vis" aria-hidden="true"></div><h3>Answers the phone</h3><p>During service, after hours, and through the Friday rush.</p></div></li>
+          <li class="step"><span class="step-num">02</span><div class="step-body"><div class="step-vis" aria-hidden="true"></div><h3>Understands the caller</h3><p>Your menu, your specials, your answers to the usual questions, in English and Spanish.</p></div></li>
+          <li class="step"><span class="step-num">03</span><div class="step-body"><div class="step-vis" aria-hidden="true"></div><h3>Takes the order</h3><p>Reads it back and captures the name and callback number.</p></div></li>
+          <li class="step"><span class="step-num">04</span><div class="step-body"><div class="step-vis" aria-hidden="true"></div><h3>Sends it to your team</h3><p>Relayed by text and email today. POS order routes are being connected.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="serve" id="serve" aria-labelledby="serveTitle">
+    <div class="serve-inner">
+      <div class="serve-head"><div><p class="eyebrow">Restaurants we serve</p><h2 id="serveTitle">Built for your <em>rush</em>, not a template.</h2></div><p>A pizzeria at seven on Friday does not sound like fine dining on Saturday. AloChef learns the menu, the language and the way your guests actually order.</p></div>
+      <div class="serve-grid">
+        <div class="serve-list" role="tablist" aria-label="Restaurant types"><button type="button" role="tab" data-serve="0" aria-selected="true">Pizzerias<span>01</span></button><button type="button" role="tab" data-serve="1" aria-selected="false">Mexican<span>02</span></button><button type="button" role="tab" data-serve="2" aria-selected="false">Fine dining<span>03</span></button><button type="button" role="tab" data-serve="3" aria-selected="false">Sushi<span>04</span></button><button type="button" role="tab" data-serve="4" aria-selected="false">Burgers<span>05</span></button><button type="button" role="tab" data-serve="5" aria-selected="false">Cafes and bakeries<span>06</span></button><button type="button" role="tab" data-serve="6" aria-selected="false">Ghost kitchens<span>07</span></button><button type="button" role="tab" data-serve="7" aria-selected="false">Restaurant groups<span>08</span></button></div>
+        <div class="serve-panel" id="servePanel" aria-live="polite">
+          <div class="serve-swap"><span class="serve-kicker" id="serveKicker">Friday, 6:42 PM</span><h3 id="serveName">The oven is full. The phone keeps ringing.</h3></div>
+          <div class="serve-swap"><div class="serve-call"><small>A call AloChef handles</small><p id="serveCall">“Two large pepperonis, one with no onions, and garlic knots for pickup at seven thirty.”</p></div><div class="serve-chips" id="serveChips"><span>Half and half orders</span><span>Pickup times</span><span>Spanish calls</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="demo" id="demo" aria-labelledby="demoTitle">
+    <div class="demo-head">
+      <p class="eyebrow">Sample call</p>
+      <h2 id="demoTitle">See how AloChef would answer for <em>your</em> restaurant.</h2>
+    </div>
+
+    <div class="demo-panel">
+      <div class="d-search" id="dSearch">
+        <div class="d-field">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="2"/><path d="m15.5 15.5 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input class="d-input" id="dInput" type="search" placeholder="Search your restaurant" autocomplete="off" spellcheck="false"
+                 aria-label="Search your restaurant" aria-describedby="dHint" aria-controls="dResults" aria-expanded="false">
+        </div>
+        <p class="d-cap" id="dHint">Sample restaurants while the full index is built.</p>
+        <ul class="d-results" id="dResults" aria-label="Matching restaurants" hidden></ul>
+        <p class="sr-only" id="dStatus" aria-live="polite"></p>
+      </div>
+
+      <div class="d-greet">
+        <p class="d-cap">This is how AloChef would greet your callers:</p>
+        <blockquote id="dGreeting">“Thanks for calling Tony's Pizzeria, this is Marco. How can I help you today?”</blockquote>
+      </div>
+
+      <div class="d-voices" role="group" aria-label="Voice">
+        <div class="voice is-active" data-voice="Marco">
+          <button type="button" class="v-play" aria-label="Play the sample call with Marco">
+            <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+            <svg class="i-stop" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="v-select" aria-pressed="true">
+            <span class="v-name">Marco <small>Male</small></span>
+            <span class="v-wave" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="voice" data-voice="Sofia">
+          <button type="button" class="v-play" aria-label="Play the sample call with Sofia">
+            <svg class="i-play" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z" fill="currentColor"/></svg>
+            <svg class="i-stop" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2.5" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="v-select" aria-pressed="false">
+            <span class="v-name">Sofia <small>Female</small></span>
+            <span class="v-wave" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <ol class="d-script" id="dScript" aria-label="Sample call transcript">
+        <li class="d-line"><span class="who" data-who="ai">AloChef · Marco</span><p data-line="0">“Thanks for calling Tony's Pizzeria, this is Marco. How can I help you today?”</p></li>
+        <li class="d-line"><span class="who">Caller</span><p>“Can I get a large pepperoni and an order of garlic knots?”</p></li>
+        <li class="d-line"><span class="who" data-who="ai">AloChef · Marco</span><p>“Of course. One large pepperoni and garlic knots. Anything to drink with that?”</p></li>
+      </ol>
+
+      <div class="d-foot">
+        <p class="d-cap">The first 30 days are free.</p>
+        <a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book your demo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="calc" id="calculator" aria-labelledby="calcTitle">
+    <div class="calc-inner">
+      <div class="calc-head">
+        <p class="eyebrow">The math</p>
+        <h2 id="calcTitle">What missed calls <em>cost</em> you.</h2>
+      </div>
+
+      <div class="calc-grid">
+        <form class="calc-controls" id="calcForm" aria-label="Your numbers">
+          <div class="c-field">
+            <div class="c-row"><label for="cCalls">Calls per day</label><output id="cCallsOut" for="cCalls">30</output></div>
+            <input class="c-range" id="cCalls" name="calls" type="range" min="5" max="150" step="1" value="30">
+          </div>
+          <div class="c-field">
+            <div class="c-row"><label for="cShare">Share that become orders</label><output id="cShareOut" for="cShare">60%</output></div>
+            <input class="c-range" id="cShare" name="share" type="range" min="10" max="95" step="1" value="60" aria-valuetext="60%">
+          </div>
+          <div class="c-field">
+            <div class="c-row"><label for="cMissed">Missed calls per day</label><output id="cMissedOut" for="cMissed">20</output></div>
+            <input class="c-range" id="cMissed" name="missed" type="range" min="0" max="100" step="1" value="20">
+          </div>
+          <div class="c-field">
+            <div class="c-row"><label for="cAvg">Average order</label><output id="cAvgOut" for="cAvg">$35</output></div>
+            <input class="c-range" id="cAvg" name="avg" type="range" min="10" max="120" step="1" value="35" aria-valuetext="$35">
+          </div>
+          <div class="c-field">
+            <div class="c-row"><label for="cDays">Days open per month</label><output id="cDaysOut" for="cDays">26</output></div>
+            <input class="c-range" id="cDays" name="days" type="range" min="1" max="31" step="1" value="26">
+          </div>
+        </form>
+
+        <div class="calc-result">
+          <div>
+            <p class="c-label" id="cMonthlyLabel">Estimated monthly loss</p>
+            <p class="c-monthly" id="cMonthly" aria-labelledby="cMonthlyLabel">$10,920</p>
+            <p class="c-yearly"><span id="cYearly">$131,040</span> a year</p>
+            <p class="c-formula" id="cFormula">20 missed calls × 60% × $35 × 26 days</p>
+            <p class="sr-only" id="cStatus" aria-live="polite"></p>
+          </div>
+          <div>
+            <p class="c-note">Estimate only. Your real number depends on your menu, your hours and your callers.</p>
+            <a class="btn btn-lime" href="https://alochef-app.vercel.app/sign-up">Start free for 30 days</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="integrations" id="integrations" aria-labelledby="integrationsTitle">
+    <div class="i-inner">
+      <div class="i-head">
+        <div>
+          <p class="eyebrow">Integrations</p>
+          <h2 id="integrationsTitle">Your stack stays. AloChef <em>plugs in</em>.</h2>
+        </div>
+        <p class="i-copy">We are connecting AloChef to the systems restaurants already run, from the register to delivery. Tell us what is on your counter and we will map the route before your demo. No route is called live until a real order proves it.</p>
+      </div>
+    </div>
+    <div class="i-row"><div class="i-track"><div class="i-tile"><span class="brand b-toast">toast</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-clover"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><g fill="#21B25B"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="8" cy="16" r="5"/><circle cx="16" cy="16" r="5"/></g></svg>clover</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><rect x="7" y="7" width="10" height="10" rx="2.5" fill="var(--ink)"/></svg>Square</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-lightspeed"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 13 3h8L10 20z" fill="#E4002B"/></svg>Lightspeed</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2D7DFF"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg>SpotOn</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11l-4 7h9l-5 7H4l5-7H2z" fill="#7C4DFF"/></svg>Shift4</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-touch"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#00A9A5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#00A9A5" stroke-width="2.5"/></svg>TouchBistro</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-hunger"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c5-9 12-13 18-13-1 7-5 13-13 15z" fill="#F4B400"/></svg>HungerRush</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-toast">toast</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-clover"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><g fill="#21B25B"><circle cx="8" cy="8" r="5"/><circle cx="16" cy="8" r="5"/><circle cx="8" cy="16" r="5"/><circle cx="16" cy="16" r="5"/></g></svg>clover</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand"><svg width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><rect x="7" y="7" width="10" height="10" rx="2.5" fill="var(--ink)"/></svg>Square</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-lightspeed"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 13 3h8L10 20z" fill="#E4002B"/></svg>Lightspeed</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#2D7DFF"/><circle cx="12" cy="12" r="3.5" fill="#fff"/></svg>SpotOn</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h11l-4 7h9l-5 7H4l5-7H2z" fill="#7C4DFF"/></svg>Shift4</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-touch"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="#00A9A5"/><circle cx="12" cy="12" r="9" fill="none" stroke="#00A9A5" stroke-width="2.5"/></svg>TouchBistro</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-hunger"><svg width="21" height="21" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18c5-9 12-13 18-13-1 7-5 13-13 15z" fill="#F4B400"/></svg>HungerRush</span><span class="i-kind">Point of sale</span></div></div></div>
+    <div class="i-row is-reverse"><div class="i-track"><div class="i-tile"><span class="brand b-par">PAR</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-ncr">NCR Voyix</span><span class="i-kind">Point of sale</span></div><div class="i-tile"><span class="brand b-olo">olo</span><span class="i-kind">Ordering</span></div><div class="i-tile"><span class="brand b-door"><svg width="24" height="20" viewBox="0 0 28 22" aria-hidden="true"><path d="M3 2h9c7 0 12 4 12 9s-5 9-12 9H3z" fill="#FF3008"/><path d="M9 7h3c3 0 5 2 5 4s-2 4-5 4H9z" fill="var(--ink)"/></svg>DoorDash</span><span class="i-kind">Delivery</span></div><div class="i-tile"><span class="brand b-uber">Uber <b>Eats</b></span><span class="i-kind">Delivery</span></div><div class="i-tile"><span class="brand b-grub">grubhub</span><span class="i-kind">Delivery</span></div><div class="i-tile"><span class="i-soon">Coming soon</span><span class="brand b-open"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DA3743"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg>OpenTable</span><span class="i-kind">Reservations</span></div><div class="i-tile"><span class="i-soon">Coming soon</span><span class="brand b-resy">Resy</span><span class="i-kind">Reservations</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-par">PAR</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-ncr">NCR Voyix</span><span class="i-kind">Point of sale</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-olo">olo</span><span class="i-kind">Ordering</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-door"><svg width="24" height="20" viewBox="0 0 28 22" aria-hidden="true"><path d="M3 2h9c7 0 12 4 12 9s-5 9-12 9H3z" fill="#FF3008"/><path d="M9 7h3c3 0 5 2 5 4s-2 4-5 4H9z" fill="var(--ink)"/></svg>DoorDash</span><span class="i-kind">Delivery</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-uber">Uber <b>Eats</b></span><span class="i-kind">Delivery</span></div><div class="i-tile" aria-hidden="true"><span class="brand b-grub">grubhub</span><span class="i-kind">Delivery</span></div><div class="i-tile" aria-hidden="true"><span class="i-soon">Coming soon</span><span class="brand b-open"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#DA3743"/><circle cx="12" cy="12" r="4" fill="#fff"/></svg>OpenTable</span><span class="i-kind">Reservations</span></div><div class="i-tile" aria-hidden="true"><span class="i-soon">Coming soon</span><span class="brand b-resy">Resy</span><span class="i-kind">Reservations</span></div></div></div>
+    <p class="i-note"><span><strong>Reservations are next.</strong> OpenTable and Resy are coming soon.</span><span>Do not see your system? Ask us on the demo.</span></p>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricingTitle">
+    <div class="pricing-inner">
+      <div class="pricing-head">
+        <p class="eyebrow">Pricing</p>
+        <h2 id="pricingTitle">Simple pricing. Serious <em>coverage</em>.</h2>
+        <p class="p-lede">Start small, or lock in unlimited. Every plan starts with 30 days free.</p>
+      </div>
+
+      <div class="p-grid">
+        <article class="p-card" aria-labelledby="pGrow">
+          <div class="p-top"><h3 class="p-name" id="pGrow">Pay As You Grow</h3></div>
+          <p class="p-price"><span class="p-amount">$99</span> <span class="p-per">/ mo + 5%</span></p>
+          <ul class="p-list">
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Flat $99 a month plus 5% of completed phone orders</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>English and Spanish on every call</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Orders captured and relayed to your team</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Built for shops used to commission pricing</span></li>
+          </ul>
+          <a class="btn btn-outline" href="https://alochef-app.vercel.app/sign-up">Start free for 30 days</a>
+        </article>
+
+        <article class="p-card is-featured" aria-labelledby="pUnlimited">
+          <div class="p-top"><h3 class="p-name" id="pUnlimited">Unlimited</h3><span class="p-tag">Best for busy shops</span></div>
+          <p class="p-price"><span class="p-amount">$399</span> <span class="p-per">/ month</span></p>
+          <ul class="p-list">
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Unlimited calls</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Full reservations</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>English and Spanish on every call</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One flat price, no per order math</span></li>
+          </ul>
+          <a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+        </article>
+      
+        <article class="p-card is-custom" aria-labelledby="pCustom">
+          <div class="p-top"><h3 class="p-name" id="pCustom">Groups</h3></div>
+          <p class="p-price"><span class="p-amount is-word">Contact</span> <span class="p-per">us</span></p>
+          <ul class="p-list">
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>5 or more locations</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>One setup across every store</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Call flows built for your group</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4 9.5l3.2 3L14 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Onboarding planned store by store</span></li>
+          </ul>
+          <a class="btn btn-outline" href="/contact">Contact us</a>
+        </article>
+      </div>
+      <p class="p-group"><strong>The math is simple:</strong> at about 200 completed orders a month on a typical ticket, Unlimited becomes the cheaper choice.</p>
+    </div>
+  </section>
+
+  <section class="final" id="final" aria-labelledby="finalTitle">
+    <div class="final-inner">
+      <div class="final-head">
+        <p class="eyebrow">Ready when you are</p>
+        <h2 id="finalTitle">Your next rush is coming. Be <em>ready</em> for it.</h2>
+        <p class="sub">Let AloChef handle the calls. You handle the experience.</p>
+        <div class="cta-row">
+          <a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+          <a class="btn btn-outline" href="#pricing">See pricing</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="foot-inner">
+    <div class="foot-brand">
+      <a class="logo" href="#top" aria-label="AloChef.ai home">
+        <svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai
+      </a>
+      <p class="foot-line">Your restaurant, always answered.</p>
+      <address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address>
+    </div>
+    <nav class="foot-col" aria-label="Product">
+      <h3>Product</h3>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#demo">Demo</a></li>
+        <li><a href="#calculator">Calculator</a></li>
+        <li><a href="/tools">Free tools</a></li>
+        <li><a href="#integrations">Integrations</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Company">
+      <h3>Company</h3>
+      <ul>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/founder-story">Founder story</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li>
+        <li><a href="https://alochef-app.vercel.app/">Sign in</a></li>
+        <li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li>
+        <li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li>
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-label="Legal">
+      <h3>Legal</h3>
+      <ul>
+        <li><a href="/terms">Terms and conditions</a></li>
+        <li><a href="/privacy">Privacy policy</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="foot-base">
+    <span>Los Angeles, California</span>
+    <span>© 2026 AloChef.ai · 30 days free on every plan.</span>
+  </div>
+</footer>
+
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
 
 
-<th>date</th>
-<th>work</th>
-</tr>
-
-    <tr>
-      <td>2010-2013</td> <td>Rainman</td>
-    </tr>
-    <tr>
-      <td>2020-2022 </td>
-
-      <td>the best engineer</td>
-
-    </tr>
-  </table>
-
-  <hr>
-
-  <h3>skills</h3>
-
-  <table cellspacing"10"
-          <tr>
-            <td>developer </td>
-            <td>⭐️⭐️⭐️⭐️</td>
-
-          <tr>
-            <td>engineer </td>
-            <td>⭐️⭐️⭐️</td>
-          </tr>
-          <tr>
-            <td>designer</td>
-            <td>⭐️⭐️</td>
-          </tr>
-        </table>
-      </td>
+<script type="module" src="/silk.js"></script>
 
 
 
 
+
+
+<script src="/app.js"></script>
+<script src="/email.js" defer></script>
+</body>
 </html>

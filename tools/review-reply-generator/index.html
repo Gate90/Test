@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Google Review Reply Generator, Free | AloChef</title>
+<meta name="description" content="Free Google review reply generator for restaurants. Pick the star rating and topic, from cold food to phone not answered, and get 3 reply drafts.">
+<link rel="canonical" href="https://alochef.ai/tools/review-reply-generator">
+<meta property="og:type" content="website"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="Google Review Reply Generator, Free | AloChef"><meta property="og:description" content="Free Google review reply generator for restaurants. Pick the star rating and topic, from cold food to phone not answered, and get 3 reply drafts.">
+<meta property="og:url" content="https://alochef.ai/tools/review-reply-generator"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/tools/tools.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "@id": "https://alochef.ai/tools/review-reply-generator#app", "name": "Google review reply generator", "url": "https://alochef.ai/tools/review-reply-generator", "description": "Free Google review reply generator for restaurants. Pick the star rating and topic, from cold food to phone not answered, and get 3 reply drafts.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "AloChef", "url": "https://alochef.ai/"}}, {"@type": "FAQPage", "@id": "https://alochef.ai/tools/review-reply-generator#faq", "mainEntity": [{"@type": "Question", "name": "Should I reply to every Google review?", "acceptedAnswer": {"@type": "Answer", "text": "Reply to every negative and mixed review, and to as many positive ones as you can. Short, specific replies beat long ones."}}, {"@type": "Question", "name": "Should I apologize if the review isn't fair?", "acceptedAnswer": {"@type": "Answer", "text": "Thank them, apologize for how the visit felt, and state the facts calmly without arguing. Future guests are reading your tone."}}, {"@type": "Question", "name": "Should I offer a refund in a public reply?", "acceptedAnswer": {"@type": "Answer", "text": "Offer to make it right and move the details to a private channel. Specific offers in public can invite more of the same."}}, {"@type": "Question", "name": "How fast should I reply?", "acceptedAnswer": {"@type": "Answer", "text": "Within a day or two is a good habit. A quick reply tells the guest someone is paying attention."}}, {"@type": "Question", "name": "Can I edit these drafts?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and you should. Add one detail only you'd know, like the dish or the night, so it sounds like you."}}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://alochef.ai/"}, {"@type": "ListItem", "position": 2, "name": "Free tools", "item": "https://alochef.ai/tools"}, {"@type": "ListItem", "position": 3, "name": "Google review reply generator", "item": "https://alochef.ai/tools/review-reply-generator"}]}]}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><article class="page wide tool-page">
+ <p class="crumb"><a href="/">Home</a><span aria-hidden="true"> / </span><a href="/tools">Free tools</a><span aria-hidden="true"> / </span><span>Google review reply generator</span></p>
+ <p class="eyebrow">Free tool · Reviews and Google</p>
+ <h1>Google review reply generator for restaurants</h1>
+ <div class="answer"><p class="t-k">The short answer</p><p>A strong reply to a restaurant review thanks the guest by name, names the specific problem or praise, says what you&#x27;re doing about it, and offers a direct way to follow up. Pick the star rating and the topic below and you&#x27;ll get three drafts you can paste straight into Google.</p></div>
+ <section class="t-tool" aria-label="Google review reply generator"><div class="t-panel"><h2 class="t-h">The review</h2><form class="t-form" data-tool="reviews" novalidate><div class="t-fields "><div class="t-field"><label for="rvName">Restaurant name</label><div class="t-in"><input id="rvName" type="text" value="Corner Table Pizza" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="rvGuest">Reviewer's first name</label><div class="t-in"><input id="rvGuest" type="text" value="Maria" placeholder="" autocomplete="off"></div><p class="t-hint">Optional.</p></div><div class="t-field"><label for="rvStars">Star rating</label><div class="t-in"><select id="rvStars"><option value="5">5 stars</option><option value="4">4 stars</option><option value="3">3 stars</option><option value="2" selected>2 stars</option><option value="1">1 star</option></select></div></div><div class="t-field"><label for="rvTopic">What the review is about</label><div class="t-in"><select id="rvTopic"><option value="phone" selected>Phone not answered</option><option value="wait">Long wait</option><option value="wrong">Wrong order</option><option value="cold">Cold food</option><option value="rude">Rude staff</option><option value="general">General complaint</option><option value="great">Great visit</option></select></div></div><div class="t-field"><label for="rvSign">Sign as</label><div class="t-in"><input id="rvSign" type="text" value="Jay, general manager" placeholder="" autocomplete="off"></div></div><div class="t-field"><label for="rvContact">Follow up contact</label><div class="t-in"><input id="rvContact" type="text" value="(555) 010-0199" placeholder="" autocomplete="off"></div><p class="t-hint">Phone or email for unhappy guests. Optional.</p></div></div></form></div><div class="t-panel t-out-panel"><h2 class="t-h">Three drafts</h2><div class="t-cards" id="rvOut" aria-live="polite"></div></div></section>
+ <section class="prose t-explain"><h2>How the math works</h2><div class="t-box">Reply = greeting with their name + the specific thing they said + what you&#x27;ll do + a way to reach you
+Praise: thank, be specific, invite them back
+Complaint: apologize once, own it, fix it, take it offline</div><h3>Worked example</h3><p>A 2 star review from Maria says nobody picked up when she called to order. Draft 1 reads: “Hi Maria, I'm sorry we didn't pick up when you called. We're changing how we cover the phone during the rush so this doesn't keep happening. Please reach out at (555) 010-0199 so we can make it right.” It names the problem, says what changes, and gives her a real number.</p><h2>Why reply at all</h2><p>Google says replying to reviews shows that you value your customers' feedback, and that more reviews and positive ratings can help your local ranking. Replies are also read by the next guest deciding where to eat, so a calm, specific answer to a bad review often does more than the five star ones. Use the <a href="/tools/restaurant-seo-audit">restaurant SEO audit</a> to see where your listing stands.</p><h2>If the complaint is the phone</h2><p>A phone not answered review is a lost order you can see. The <a href="/tools/missed-call-revenue-calculator">missed call calculator</a> shows what those calls add up to, and you can <a href="/#demo">hear how AloChef answers</a> or call <a href="tel:+15205186169">(520) 518-6169</a>.</p></section>
+ <nav class="more" aria-label="More free tools"><h2>More free tools</h2><ul><li><a href="/tools/restaurant-seo-audit"><span class="more-n">Reviews and Google</span><span>Restaurant SEO audit</span></a></li><li><a href="/tools/phone-greeting-generator"><span class="more-n">Phone and AI</span><span>Restaurant phone greeting generator</span></a></li><li><a href="/tools/missed-call-revenue-calculator"><span class="more-n">Phone and AI</span><span>Missed call revenue calculator</span></a></li><li><a href="/tools/ai-phone-answering-roi-calculator"><span class="more-n">Phone and AI</span><span>AI phone answering ROI calculator</span></a></li><li><a href="/tools"><span class="more-n">All</span><span>See all 21 free restaurant tools</span></a></li></ul></nav>
+ <section class="faq" aria-labelledby="faqH"><h2 id="faqH">Questions owners ask</h2><h3>Should I reply to every Google review?</h3><p>Reply to every negative and mixed review, and to as many positive ones as you can. Short, specific replies beat long ones.</p><h3>Should I apologize if the review isn&#x27;t fair?</h3><p>Thank them, apologize for how the visit felt, and state the facts calmly without arguing. Future guests are reading your tone.</p><h3>Should I offer a refund in a public reply?</h3><p>Offer to make it right and move the details to a private channel. Specific offers in public can invite more of the same.</p><h3>How fast should I reply?</h3><p>Within a day or two is a good habit. A quick reply tells the guest someone is paying attention.</p><h3>Can I edit these drafts?</h3><p>Yes, and you should. Add one detail only you'd know, like the dish or the night, so it sounds like you.</p></section>
+ <div class="t-sources"><p><strong>Sources</strong></p><p>Google Business Profile Help, "Tips to improve your local ranking on Google." <a href="https://support.google.com/business/answer/7091" rel="noopener">support.google.com/business/answer/7091</a></p></div>
+ <aside class="page-cta"><p class="eyebrow">Ready when you are</p><h2>Let AloChef handle the <em>calls</em>.</h2><p>Answers the phone, handles common questions, and relays the order to your team by text and email today. The first 30 days are free.</p><div class="cta-row"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a><a class="btn btn-outline" href="/#pricing">See pricing</a></div></aside>
+</article></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+<script src="/tools/tools.js" defer></script>
+</body>
+</html>
