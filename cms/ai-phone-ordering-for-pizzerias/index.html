@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Ordering for Pizzerias on Busy Phone Nights | AloChef</title>
+<meta name="description" content="How slice shops can use an AI phone agent to collect pizza orders during rushes while staff stay focused on the counter and ovens.">
+<link rel="canonical" href="https://alochef.ai/cms/ai-phone-ordering-for-pizzerias">
+<meta property="og:type" content="article"><meta property="og:site_name" content="AloChef">
+<meta property="og:title" content="AI Ordering for Pizzerias on Busy Phone Nights | AloChef"><meta property="og:description" content="How slice shops can use an AI phone agent to collect pizza orders during rushes while staff stay focused on the counter and ovens.">
+<meta property="og:url" content="https://alochef.ai/cms/ai-phone-ordering-for-pizzerias"><meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#FAF6EE">
+<script>
+/* Auto theme, every load: start from the operating system, never from storage.
+   This runs before the stylesheet so the first paint is already right. The
+   sun/moon icon can switch this view only; a reload returns to the system. */
+(() => {
+  const mq = matchMedia("(prefers-color-scheme: dark)");
+  let manual = false;
+  const apply = (dark) => {
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.style.colorScheme = dark ? "dark" : "light";
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = dark ? "#101711" : "#FAF6EE";
+    const b = document.getElementById("themeToggle");
+    if (b) { b.setAttribute("aria-label", dark ? "Switch to day theme" : "Switch to night theme"); b.setAttribute("aria-pressed", String(dark)); b.title = dark ? "Day" : "Night"; }
+    dispatchEvent(new CustomEvent("alochef-theme", { detail: { dark } }));
+  };
+  apply(mq.matches);
+  mq.addEventListener("change", (e) => { if (!manual) apply(e.matches); });
+  addEventListener("pageshow", (e) => { if (e.persisted) { manual = false; apply(mq.matches); } });
+  addEventListener("DOMContentLoaded", () => {
+    apply(document.documentElement.dataset.theme === "dark");
+    document.getElementById("themeToggle")?.addEventListener("click", () => {
+      manual = true;
+      apply(document.documentElement.dataset.theme !== "dark");
+    });
+  });
+  window.__theme = { state: () => ({ theme: document.documentElement.dataset.theme, manual, systemDark: mq.matches }) };
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FAF6EE'/%3E%3Cg fill='none' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round' transform='translate(50 50) scale(.92) translate(-50 -50)'%3E%3Cg stroke='%231C1A16'%3E%3Cpath d='M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z'/%3E%3Cpath d='M30 82H70M44 64V75M56 64V75'/%3E%3Cpath d='M21.4 37A38 38 0 0 1 78.6 37'/%3E%3C/g%3E%3Cpath d='M32.1 46A24 24 0 0 1 67.9 46' stroke='%23C9F158'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AI Ordering for Pizzerias on Busy Phone Nights", "description": "How slice shops can use an AI phone agent to collect pizza orders during rushes while staff stay focused on the counter and ovens.", "datePublished": "2026-12-10", "author": {"@type": "Organization", "name": "AloChef"}, "publisher": {"@type": "Organization", "name": "AloChef", "url": "https://alochef.ai/"}, "mainEntityOfPage": "https://alochef.ai/cms/ai-phone-ordering-for-pizzerias"}</script>
+</head>
+<body class="inner">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a>
+  <nav class="menu" aria-label="Primary"><a href="/#product">Product</a><a href="/#how">How it works</a><a href="/#demo">Demo</a><a href="/#integrations">Integrations</a><a href="/#pricing">Pricing</a><a href="/blog" aria-current="page">Blog</a></nav>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to night theme" aria-pressed="false" title="Night">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7"/></svg>
+    </button>
+    <a class="signin" href="https://alochef-app.vercel.app/">Sign in</a>
+    <a class="btn btn-lime btn-sm" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a>
+  </div>
+</header>
+<main id="main"><article class="page article">
+ <p class="crumb"><a href="/blog">Blog</a><span aria-hidden="true"> / </span><span>010</span></p>
+ <h1>AI Ordering for Pizzerias on Busy Phone Nights</h1>
+ <p class="lede">How slice shops can use an AI phone agent to collect pizza orders during rushes while staff stay focused on the counter and ovens.</p>
+ <p class="meta"><time datetime="2026-12-10">December 10, 2026</time><span>4 min read</span><span>AloChef</span></p>
+ <div class="prose"><h2>Friday night at the slice shop</h2>
+<p>A busy pizza night has its own rhythm. The counter line is moving, the oven is full, drivers or pickup customers are asking about names, and the phone keeps ringing. One caller wants two large pies, another wants half pepperoni and half mushroom, another is asking if you still have gluten free crust. The person closest to the phone may also be boxing slices, checking tickets, or calling out names.</p>
+<p>That is where pizza phone orders get messy. Whole pie orders sound simple until the details start stacking up. Size, crust, sauce, cheese, toppings, half and half toppings, well done requests, pickup name, pickup time, and callback information all need to be clear. If the rush is loud, one missed detail can slow the line later.</p>
+<p>An AI phone agent for restaurants can help by answering calls, collecting common order details, and relaying them so staff can check before making the food. AloChef is built for restaurants, including pizzerias that deal with repeated calls during high volume nights.</p>
+<h2>What an AI phone agent should collect</h2>
+<p>For pizza, the order needs to be repeated back in plain language. A good call flow should ask for the size, crust style, toppings, sauce notes, and whether any toppings are split on halves. It should confirm quantity too, because two large cheese pies sounds close to one large cheese pie in a noisy shop.</p>
+<p>Pickup details matter just as much as toppings. The AI phone agent should collect the customer name, contact information, and requested pickup time. It should also handle common questions like hours, address, pickup process, and whether the kitchen is still taking orders.</p>
+<p>AloChef can answer calls and handle common questions in English and Spanish. For the Starter plan, orders are relayed by text and email, which gives the shop a written record to review. Staff still need to check the message, confirm anything unclear, and decide when to start the pie.</p>
+<h2>Where staff should still step in</h2>
+<p>Pizza shops should not treat AI as a replacement for judgment. Allergy questions should go to a human. Large orders, catering style requests, school orders, office orders, and anything with a tight deadline should be reviewed by staff. So should complaints, refund requests, missing items, and calls from a customer who sounds upset or confused.</p>
+<p>If a caller asks about an ingredient risk, the safest answer is to have staff take over. If a caller wants something not on the menu, like a special bake, an unusual split, or a timing promise during the dinner rush, a human should decide.</p>
+<p>POS routes are being connected and mapped before a demo, so pizzerias should plan around review and relay rather than assuming the order is posted in the register. That is still useful on a Friday night if it reduces phone pressure and gives staff a cleaner written order to check.</p>
+ <blockquote>The best pizza phone system is not the one that sounds fancy, it is the one that captures the pie, the toppings, the name, and the time clearly enough for staff to trust and review.</blockquote>
+ <p>Before using AI ordering on a busy night, test it with your own menu. Call it like a real customer. Ask for a large cheese, then a half sausage and half onion pie. Try a thin crust order, then a thick crust order if you offer both. Ask about pickup time, hours, and whether slices are still available. Listen for whether the agent asks the right follow up questions.</p>
+<p>You should also test the awkward calls. Ask about allergies. Ask for a big order due in 20 minutes. Ask for a topping you do not sell. Ask for a refund. The goal is not to make the AI handle everything. The goal is to make sure it knows when to collect, when to relay, and when staff should step in.</p>
+<p>For a small pizzeria, the setup should match the way the shop actually talks. If your menu says large, small, and Sicilian, use those words. If customers ask for a plain pie instead of cheese, include that language. If you need pickup names spelled back, test that too. A Friday rush is not the time to learn that your menu wording is confusing.</p>
+<p>AloChef is an AI phone agent for restaurants. It has been used in 11 pilot restaurants on Clover and Square setups, where it answers calls and handles common questions. It supports English and Spanish. The Starter plan is $99 a month with 150 calls, and orders are relayed by text and email. The Pro plan is $399 a month. The first 30 days are free.</p>
+<h2>Can AI take every pizza order without staff checking it?</h2>
+<p>No. Staff should still review orders, especially during rushes. AI can help collect details and relay them, but the shop should confirm anything that affects timing, ingredients, allergies, or customer satisfaction.</p>
+<h2>What pizza order details should be read back?</h2>
+<p>The read back should include size, crust, quantity, toppings, half and half details, special notes, pickup name, contact information, and requested pickup time. Clear read back helps catch mistakes before the kitchen starts.</p>
+<h2>What should we test before Friday night?</h2>
+<p>Test your real menu, common topping combinations, half pies, Spanish calls if useful for your customers, hours questions, allergy questions, and large order requests. Make sure staff know how relayed orders will be checked.</p></div>
+ <aside class="page-cta"><p class="eyebrow">Ready when you are</p><h2>Let AloChef handle the <em>calls</em>.</h2><p>Answers the phone, handles common questions, and relays the order to your team by text and email today. The first 30 days are free.</p><div class="cta-row"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a><a class="btn btn-outline" href="/#pricing">See pricing</a></div></aside>
+ <nav class="more" aria-label="More from the blog"><h2>Keep reading</h2><ul><li><a href="/cms/bilingual-ai-phone-answering-restaurants"><span class="more-n">001</span><span>Bilingual Phone Answering for Restaurants</span></a></li><li><a href="/cms/stop-missing-catering-calls"><span class="more-n">004</span><span>How to Stop Missing Catering Calls and Large Orders With AloChef</span></a></li><li><a href="/cms/spanish-speaking-customers-choose-restaurant"><span class="more-n">007</span><span>Spanish Speaking Customers Choose Dinner With Search, Family, and the Phone</span></a></li></ul></nav>
+</article></main>
+<footer class="site-footer">
+  <div class="foot-inner">
+    <div class="foot-brand"><a class="logo" href="/" aria-label="AloChef.ai home"><svg class="logo-mark" viewBox="4 4 92 92" fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g stroke="currentColor"><path d="M30 84V60C30 55 28 53 23 52C15 50 11 45 11 38C11 32 13 28 16 26C22 16 35 10 50 10C65 10 78 16 84 26C87 28 89 32 89 38C89 45 85 50 77 52C72 53 70 55 70 60V84Q70 90 64 90H36Q30 90 30 84Z"/><path d="M30 82H70M44 64V75M56 64V75"/><path d="M21.4 37A38 38 0 0 1 78.6 37"/></g><path d="M32.1 46A24 24 0 0 1 67.9 46" stroke="#C9F158"/></svg>AloChef.ai</a><p class="foot-line">Your restaurant, always answered.</p><address class="foot-ai"><strong>Talk to our AI</strong><a href="tel:+15205186169" aria-label="Call the AloChef AI demo line for restaurants at (520) 518-6169">(520) 518-6169</a><span>AloChef AI demo line for restaurants. Call to hear it answer.</span></address></div>
+    <nav class="foot-col" aria-label="Product"><h2>Product</h2><ul>
+      <li><a href="/#how">How it works</a></li><li><a href="/#demo">Demo</a></li><li><a href="/#calculator">Calculator</a></li><li><a href="/tools">Free tools</a></li><li><a href="/#integrations">Integrations</a></li><li><a href="/#pricing">Pricing</a></li></ul></nav>
+    <nav class="foot-col" aria-label="Company"><h2>Company</h2><ul>
+      <li><a href="/blog">Blog</a></li><li><a href="/founder-story">Founder story</a></li><li><a href="/contact">Contact</a></li><li><a href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></li><li><a href="https://alochef-app.vercel.app/">Sign in</a></li><li><a href="https://www.instagram.com/alochef.official/" target="_blank" rel="noopener">Instagram</a></li><li class="foot-email" data-email-block><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=support%40alochef.ai" target="_blank" rel="noopener">Email us</a><span class="email-address">support@alochef.ai</span><span class="email-options"><a href="mailto:support@alochef.ai">Mail app</a><button type="button" data-copy-email>Copy address</button><span data-email-status role="status"></span></span></li></ul></nav>
+    <nav class="foot-col" aria-label="Legal"><h2>Legal</h2><ul>
+      <li><a href="/terms">Terms and conditions</a></li><li><a href="/privacy">Privacy policy</a></li></ul></nav>
+  </div>
+  <div class="foot-base"><span>Los Angeles, California</span><span>© 2026 AloChef.ai · 30 days free on every plan.</span></div>
+</footer>
+<div class="mbar"><a class="btn btn-lime" href="https://calendly.com/alochef-support/30min" target="_blank" rel="noopener">Book a demo</a></div>
+<script src="/email.js" defer></script>
+</body>
+</html>
